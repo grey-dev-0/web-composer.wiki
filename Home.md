@@ -1,42 +1,35 @@
-# Welcome
+# Web Composer Package Management
+The sole purpose of this library is to port php composer library management form Command Line Interface (CLI) to an easily accessed web panel, from there developers can require, update or, remove packages normally as they would using composer's CLI application.
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+## Why?
+Sometimes web hosting providers don't give access to secured shell so, we get little slowed down when a library is needed to be installed, updated or, removed in a project, so we run composer commands needed on a local copy of that project, then we upload the library's files back to server along with the updated composer's data.
 
-## Wiki features
+Therefore, I made this small package that gives access to developers where they can manage their composer packages and libraries right from web without the need for shell access.
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. [Bitbucket documentation](https://confluence.atlassian.com/display/BITBUCKET/Use+a+wiki) has more information about how using a wiki.
+## Features
+- Searching for packages installed or all packages from packagist.org.
+- Installing new composer packages with the version you specify.
+- Updating / downgrading existing composer packages.
+- Removing existing composer packages.
+    - **NOTE:** don't forget to refactor your source before removing to avoid errors on accessing the removed library.
+- Showing list of dependencies of any package *(currently broken)*.
+- Web console output showing the progress of all requested operations.
+- Better support for Laravel framework version 5.0 and onwards.
+- Applying your protective authentication middleware on the panel *(currently for Laravel projects only)*.
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+## Usage Documentation
+Please refer to one of the following documentations:
 
-Go ahead and try:
+- [For developers using Laravel framework](https://github.com/grey-dev-0/web-composer/wiki/Usage-with-Laravel)
+- [For developers using other frameworks or no framework at all](https://github.com/grey-dev-0/web-composer/Usage-with-Others)
 
-```
-$ git clone https://TheUltraGrey@bitbucket.org/TheUltraGrey/web-composer.git/wiki
-```
+## Credit
+This library implements the original composer application commands into a web interface so, all credit really goes for the creators of [composer](http://getcomposer.org).
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+### Limitations
+- This package calls composer functions in background using cURL requests so, if a web server application e.g. nginx has too short timeout limit this might prevent the functions from being completed.
+    - Memory limit is set internally to 1 GB, time limit is removed and, user disconnection is disregarded in php but, it's not guaranteed that the library's background functions would continue if web server application e.g. nginx times out.
+- The output console featured in this library is not synced by websocket connection due to its unavailability on some servers however, it's synced periodically once an operation is requested, and that sync function might be toggled on and off.
 
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
-
-```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
+### License
+This library is provided freely at NO WARRANTY and, no permissions are required for modifying it in any way that suits its users. Collaborations and ideas are also welcome, for any suggestions you can send them to mo7y.66@gmail.com and, I'll look into them as soon as I can.
